@@ -4,63 +4,110 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your Name | Portfolio</title>
-  <meta name="description" content="Portfolio and resume of Your Name — Web Designer & Developer">
+  <meta name="description" content="Personal portfolio and resume of Your Name.">
+  <!-- فونت حرفه‌ای انگلیسی -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.8;
-      color: #222;
-      background: #fafafa;
+      font-family: 'Poppins', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.7;
     }
+    a { text-decoration: none; color: inherit; }
+    
+    /* Header */
     header {
-      background: #1a1a2e;
-      color: #fff;
-      padding: 60px 20px 50px;
       text-align: center;
+      padding: 80px 20px;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 70%);
       position: relative;
     }
-    header h1 { font-size: 2rem; margin-bottom: 10px; }
-    header p { font-size: 1rem; opacity: 0.85; }
-    .lang-switch {
+    .lang-btn {
       position: absolute;
-      top: 15px;
-      right: 15px;
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 20px;
-      padding: 6px 14px;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 30px;
       font-size: 0.85rem;
-      text-decoration: none;
-      font-family: inherit;
+      color: #cbd5e1;
+      transition: 0.3s;
+      cursor: pointer;
     }
-    .lang-switch:hover { background: rgba(255,255,255,0.25); }
-    main { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .lang-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    
+    /* Avatar */
+    .avatar {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      padding: 4px;
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0f172a;
+    }
+    
+    header h1 { font-size: 2.2rem; color: #fff; margin-bottom: 10px; font-weight: 600; }
+    header p { color: #94a3b8; font-size: 1.1rem; }
+
+    /* Main Body */
+    main { max-width: 800px; margin: 0 auto; padding: 40px 20px 80px; }
     section { margin-bottom: 40px; }
-    h2 { font-size: 1.4rem; margin-bottom: 15px; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-bottom: 20px; color: #fff; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    h2::before { content: ''; display: block; width: 8px; height: 24px; background: #6366f1; border-radius: 4px; }
+
+    /* Glass Cards */
     .card {
-      background: #fff;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 15px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #0f62fe; }
-    a { color: #0f62fe; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer {
-      text-align: center;
-      padding: 30px 20px;
-      color: #888;
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+    .card p { color: #cbd5e1; font-size: 0.95rem; }
+    .card h3 { font-size: 1.15rem; color: #818cf8; margin-bottom: 8px; font-weight: 600; }
+
+    /* Contact */
+    .contact-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 15px; }
+    .contact-btn {
+      background: rgba(99, 102, 241, 0.1);
+      color: #a5b4fc;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      transition: 0.3s;
       font-size: 0.9rem;
-      border-top: 1px solid #eee;
     }
+    .contact-btn:hover { background: #6366f1; color: #fff; }
+
+    footer { text-align: center; padding: 30px; color: #64748b; font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.05); }
   </style>
 </head>
 <body>
   <header>
-    <a href="index.html" class="lang-switch" onclick="localStorage.removeItem('lang')">🌐 فارسی</a>
+    <a href="index.html" class="lang-btn" onclick="localStorage.removeItem('lang')">🌐 فارسی</a>
+    
+    <div class="avatar">
+      <img src="profile.jpg" alt="Profile Picture" onerror="this.style.display='none'">
+    </div>
+    
     <h1>Your Name</h1>
     <p>Web Designer & Developer</p>
   </header>
@@ -69,14 +116,14 @@
     <section>
       <h2>About Me</h2>
       <div class="card">
-        <p>Write a short paragraph about yourself here: what you do, your skills, and what makes you different.</p>
+        <p>I am a designer and developer passionate about creating beautiful and functional user experiences. Here you can explore my portfolio and skills.</p>
       </div>
     </section>
 
     <section>
       <h2>Skills</h2>
       <div class="card">
-        <p>HTML, CSS, JavaScript, UI Design, SEO</p>
+        <p>HTML5, CSS3, JavaScript, React, Figma, UI/UX Design</p>
       </div>
     </section>
 
@@ -84,29 +131,26 @@
       <h2>Portfolio</h2>
       <div class="card">
         <h3>Project One</h3>
-        <p>Short description of this project and your role in it.</p>
+        <p>Designed and developed a modern e-commerce website focusing on performance and user experience.</p>
       </div>
       <div class="card">
         <h3>Project Two</h3>
-        <p>Short description of this project and your role in it.</p>
-      </div>
-      <div class="card">
-        <h3>Project Three</h3>
-        <p>Short description of this project and your role in it.</p>
+        <p>Created a minimalist mobile app UI utilizing glassmorphism effects and smooth animations.</p>
       </div>
     </section>
 
     <section>
       <h2>Contact</h2>
       <div class="card">
-        <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
-        <p>LinkedIn: <a href="https://linkedin.com/in/username" target="_blank" rel="noopener">linkedin.com/in/username</a></p>
+        <p>Feel free to reach out to me through the following channels:</p>
+        <div class="contact-links">
+          <a href="mailto:you@example.com" class="contact-btn">✉️ Send Email</a>
+          <a href="https://linkedin.com" target="_blank" class="contact-btn">💼 LinkedIn</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    © 2026 Your Name — All rights reserved
-  </footer>
+  <footer>© 2026 - All rights reserved.</footer>
 </body>
 </html>
