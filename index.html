@@ -5,74 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>انتخاب زبان | Choose Language</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
-      font-family: Tahoma, Arial, sans-serif;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-      color: #fff;
+      background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #0f172a);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
       padding: 20px;
+      color: #fff;
     }
-    .box {
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .glass-box {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 50px 30px;
+      border-radius: 24px;
       text-align: center;
       max-width: 400px;
       width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
-    .box h1 {
-      font-size: 1.6rem;
-      margin-bottom: 8px;
-    }
-    .box p {
-      opacity: 0.8;
-      margin-bottom: 30px;
-      font-size: 0.95rem;
-    }
+    .glass-box h1 { font-size: 1.5rem; margin-bottom: 10px; font-weight: 600; }
+    .glass-box p { color: #94a3b8; margin-bottom: 40px; font-size: 0.95rem; }
     .btn {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       padding: 18px;
-      margin-bottom: 14px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-radius: 10px;
-      background: rgba(255,255,255,0.08);
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
       font-size: 1.1rem;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.2s;
+      font-weight: 500;
       text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
     }
-    .btn:hover, .btn:focus {
-      background: #0f62fe;
-      border-color: #0f62fe;
-      outline: none;
-    }
-    .btn small {
-      display: block;
-      font-size: 0.8rem;
-      opacity: 0.7;
-      margin-top: 4px;
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(255,255,255,0.2);
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>زبان خود را انتخاب کنید</h1>
-    <p>Choose your language</p>
-    <a href="fa.html" class="btn" onclick="localStorage.setItem('lang','fa')">
-      فارسی
-      <small>Persian</small>
-    </a>
-    <a href="en.html" class="btn" onclick="localStorage.setItem('lang','en')">
-      English
-      <small>انگلیسی</small>
-    </a>
+  <div class="glass-box">
+    <h1>به سایت من خوش آمدید</h1>
+    <p>Please select your language</p>
+    <a href="fa.html" class="btn" onclick="localStorage.setItem('lang','fa')">فارسی</a>
+    <a href="en.html" class="btn" onclick="localStorage.setItem('lang','en')">English</a>
   </div>
   <script>
-    // اگر قبلاً زبان انتخاب شده، مستقیم برو
     var saved = localStorage.getItem('lang');
     if (saved === 'fa') location.href = 'fa.html';
     if (saved === 'en') location.href = 'en.html';
