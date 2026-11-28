@@ -3,64 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نام شما | نمونه کار</title>
-  <meta name="description" content="نمونه کار و رزومه نام شما — طراح و توسعه‌دهنده وب">
+  <title>مهدی رضایی | نمونه کار</title>
+  <meta name="description" content="وب‌سایت شخصی و نمونه کار مهدی رضایی، طراح و توسعه‌دهنده وب">
+  <!-- فونت حرفه‌ای فارسی -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Vazirmatn', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
       line-height: 1.8;
-      color: #222;
-      background: #fafafa;
     }
+    a { text-decoration: none; color: inherit; }
+    
+    /* هدر سایت */
     header {
-      background: #1a1a2e;
-      color: #fff;
-      padding: 60px 20px 50px;
       text-align: center;
+      padding: 80px 20px;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 70%);
       position: relative;
     }
-    header h1 { font-size: 2rem; margin-bottom: 10px; }
-    header p { font-size: 1rem; opacity: 0.85; }
-    .lang-switch {
+    .lang-btn {
       position: absolute;
-      top: 15px;
-      left: 15px;
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 20px;
-      padding: 6px 14px;
+      top: 20px;
+      left: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 30px;
       font-size: 0.85rem;
-      text-decoration: none;
-      font-family: inherit;
+      color: #cbd5e1;
+      transition: 0.3s;
+      cursor: pointer;
     }
-    .lang-switch:hover { background: rgba(255,255,255,0.25); }
-    main { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .lang-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    
+    /* عکس پروفایل */
+    .avatar {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      padding: 4px;
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0f172a;
+    }
+    
+    header h1 { font-size: 2.2rem; color: #fff; margin-bottom: 10px; font-weight: 700; }
+    header p { color: #94a3b8; font-size: 1.1rem; }
+
+    /* بدنه اصلی */
+    main { max-width: 800px; margin: 0 auto; padding: 40px 20px 80px; }
     section { margin-bottom: 40px; }
-    h2 { font-size: 1.4rem; margin-bottom: 15px; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-bottom: 20px; color: #fff; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    h2::before { content: ''; display: block; width: 8px; height: 24px; background: #6366f1; border-radius: 4px; }
+
+    /* کارت‌های شیشه‌ای */
     .card {
-      background: #fff;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 15px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #0f62fe; }
-    a { color: #0f62fe; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer {
-      text-align: center;
-      padding: 30px 20px;
-      color: #888;
-      font-size: 0.9rem;
-      border-top: 1px solid #eee;
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+      border-color: rgba(99, 102, 241, 0.3);
     }
+    .card p { color: #cbd5e1; font-size: 1rem; }
+    .card h3 { font-size: 1.15rem; color: #818cf8; margin-bottom: 8px; }
+
+    /* بخش تماس */
+    .contact-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 15px; }
+    .contact-btn {
+      background: rgba(99, 102, 241, 0.1);
+      color: #a5b4fc;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+    .contact-btn:hover { background: #6366f1; color: #fff; }
+
+    footer { text-align: center; padding: 30px; color: #64748b; font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.05); }
   </style>
 </head>
 <body>
   <header>
-    <a href="index.html" class="lang-switch" onclick="localStorage.removeItem('lang')">🌐 English</a>
+    <a href="index.html" class="lang-btn" onclick="localStorage.removeItem('lang')">🌐 English</a>
+    
+    <!-- برای اضافه کردن عکس، عکست رو با نام profile.jpg آپلود کن و کد زیر رو تغییر بده -->
+    <div class="avatar">
+      <img src="profile.jpg" alt="عکس پروفایل" onerror="this.style.display='none'">
+    </div>
+    
     <h1>نام شما</h1>
     <p>طراح و توسعه‌دهنده وب</p>
   </header>
@@ -69,14 +117,14 @@
     <section>
       <h2>درباره من</h2>
       <div class="card">
-        <p>اینجا یک پاراگراف کوتاه درباره خودتان بنویسید: چه کاری انجام می‌دهید، چه مهارت‌هایی دارید و چه چیزی شما را متمایز می‌کند.</p>
+        <p>من یک طراح و توسعه‌دهنده هستم که به خلق تجربه‌های کاربری زیبا و کاربردی علاقه دارم. اینجا می‌تونید با نمونه کارها و مهارت‌های من آشنا بشید.</p>
       </div>
     </section>
 
     <section>
       <h2>مهارت‌ها</h2>
       <div class="card">
-        <p>HTML، CSS، JavaScript، طراحی رابط کاربری، سئو</p>
+        <p>HTML5, CSS3, JavaScript, React, Figma, UI/UX Design</p>
       </div>
     </section>
 
@@ -84,29 +132,26 @@
       <h2>نمونه کارها</h2>
       <div class="card">
         <h3>پروژه اول</h3>
-        <p>توضیح کوتاه درباره این پروژه و نقش شما در آن.</p>
+        <p>طراحی و پیاده‌سازی یک وب‌سایت فروشگاهی مدرن با تمرکز بر سرعت و تجربه کاربری.</p>
       </div>
       <div class="card">
         <h3>پروژه دوم</h3>
-        <p>توضیح کوتاه درباره این پروژه و نقش شما در آن.</p>
-      </div>
-      <div class="card">
-        <h3>پروژه سوم</h3>
-        <p>توضیح کوتاه درباره این پروژه و نقش شما در آن.</p>
+        <p>طراحی رابط کاربری یک اپلیکیشن موبایل با استایل مینیمال و استفاده از افکت‌های شیشه‌ای.</p>
       </div>
     </section>
 
     <section>
       <h2>تماس با من</h2>
       <div class="card">
-        <p>ایمیل: <a href="mailto:you@example.com">you@example.com</a></p>
-        <p>لینکدین: <a href="https://linkedin.com/in/username" target="_blank" rel="noopener">linkedin.com/in/username</a></p>
+        <p>برای همکاری یا گفتگو می‌تونید از طریق راه‌های زیر با من در ارتباط باشید:</p>
+        <div class="contact-links">
+          <a href="mailto:you@example.com" class="contact-btn">✉️ ارسال ایمیل</a>
+          <a href="https://linkedin.com" target="_blank" class="contact-btn">💼 لینکدین</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    © ۲۰۲۶ نام شما — همه حقوق محفوظ است
-  </footer>
+  <footer>© ۲۰۲۶ - تمامی حقوق محفوظ است.</footer>
 </body>
 </html>
